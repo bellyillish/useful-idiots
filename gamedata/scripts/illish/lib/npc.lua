@@ -190,6 +190,15 @@ NPC.LOOT_SHARING_NPCS = {}
     squad:unregister_member(se.id)
     newSquad:register_member(se.id)
 
+    -- The NPC's binder keeps the squad of its first update (xr_motivator). Give it the new one:
+    -- otherwise the new squad gets no updates, and once the old squad is released the binder asks
+    -- a freed object, which can crash inside the engine and cost the NPC its scripts
+    local npc    = NPC.get(id)
+    local binder = npc and npc:binded_object()
+    if binder then
+      binder.squad = newSquad
+    end
+
     return newSquad
   end
 --
